@@ -1,0 +1,6 @@
+{
+  "name": "BK EDITOR",
+  "description": "Create Beyond Imagination — futuristic AI Creator Studio for cinematic video prompts, image prompts, character concepts, and social media workflows.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

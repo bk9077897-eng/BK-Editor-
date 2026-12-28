@@ -1,0 +1,114 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-[#f6f4fa] text-[#18122b] dark:bg-[#050408] dark:text-[#f4f1ff] transition-colors duration-200 overflow-x-hidden;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Premium glass & obsidian utilities */
+.bk-glass {
+  @apply bg-white/80 dark:bg-[#0e0b16]/75 backdrop-blur-xl border border-[#e3dbf5] dark:border-[#a855f7]/15;
+}
+
+.bk-glass-strong {
+  @apply bg-white/95 dark:bg-[#110d1b]/90 backdrop-blur-2xl border border-[#d6c9f2] dark:border-[#a855f7]/22;
+}
+
+.bk-ambient {
+  background-image:
+    radial-gradient(60% 42% at 18% 0%, rgba(124, 58, 237, 0.16), transparent 68%),
+    radial-gradient(48% 36% at 88% 12%, rgba(168, 85, 247, 0.12), transparent 65%);
+}
+
+:root:not(.dark) .bk-ambient {
+  background-image:
+    radial-gradient(55% 40% at 16% 0%, rgba(124, 58, 237, 0.08), transparent 68%),
+    radial-gradient(44% 34% at 86% 12%, rgba(168, 85, 247, 0.07), transparent 65%);
+}
+
+.bk-card-glow {
+  box-shadow: 0 24px 60px -28px rgba(124, 58, 237, 0.35);
+}
+
+.bk-purple-btn {
+  @apply bg-gradient-to-r from-[#6d28d9] via-[#7c3aed] to-[#9333ea] text-white font-medium shadow-[0_10px_28px_-10px_rgba(124,58,237,0.7)] hover:brightness-110 active:scale-[0.98] transition-all duration-150;
+}
+
+.bk-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.bk-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.bk-scrollbar::-webkit-scrollbar-thumb {
+  @apply bg-[#c8bae8] dark:bg-[#31244f] rounded-full;
+}
+
+/* Smooth page transitions */
+@keyframes bkFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.bk-enter {
+  animation: bkFadeUp 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes bkShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.bk-skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(139, 92, 246, 0.08) 25%,
+    rgba(168, 85, 247, 0.2) 50%,
+    rgba(139, 92, 246, 0.08) 75%
+  );
+  background-size: 200% 100%;
+  animation: bkShimmer 1.4s ease-in-out infinite;
+}
+
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bk-enter,
+  .bk-skeleton {
+    animation: none;
+  }
+}
